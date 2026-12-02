@@ -13,6 +13,10 @@ Apply alongside `development-guide.md` for iOS/Swift work only.
 
 - Use SwiftUI for all UI.
 - Use QuickLayout only for UIKit interoperability, not as a primary abstraction.
+- A third-party module's `import` belongs only in the file that wraps it. An `import <Library>` in a view, manager or model outside the wrapper means the facade has leaked.
+- This includes property wrappers. Declaring the library's wrapper (e.g. `@Shared`) in a view pulls the library into that file. Read the value through the facade and refresh it explicitly instead.
+- If the wrapper cannot express what a caller needs, extend the wrapper. Never reach past it with a local import.
+- Delete an import the file does not use.
 
 ## Resources & Localization
 

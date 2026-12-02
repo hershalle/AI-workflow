@@ -5,6 +5,8 @@ These are defaults across languages and projects. Follow the language and projec
 ## Writing Style
 
 - Do not use em dashes (—). Use a plain hyphen (-) instead.
+- Write for a reader who has not read the code. Use plain words and full sentences: say what the thing does, what goes wrong, and how a user gets there. Short means no filler, not shorthand.
+- Say how you know something: you ran it, or you only read the code.
 - Applies to all written output: PR comments, code review feedback, documentation, commit messages, and code comments.
 
 ## Architecture & Principles

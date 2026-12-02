@@ -3,11 +3,15 @@
 - When reviewing a branch, present each issue with both the problematic code and the suggested solution as code blocks, so the diff is immediately visible.
 - For each issue, include the file name, the enclosing function or property name, and the line number(s).
 - Format the issue header as a numbered list with the enclosing type and symbol, followed by the line number, then the issue description. Do not include the file path or a markdown link.
+- Explain each issue before the code blocks: what this code is for, what goes wrong, and how a user gets there.
 - Split the review into a required `Issues` section for defects in the code, plus optional follow-up sections. Never list a follow-up finding as a code issue:
   - `Missing Tests` for behavior that is not covered.
   - `Missing Localization` for user-facing text that bypasses the project localization mechanism. Use the platform guide to distinguish localized literals from unlocalized strings.
 - Follow-up sections are suggestions, not blockers. Mark each one `(optional)` in its header, and omit a section entirely when it would be empty.
 - Entries in every section use the same header format, numbered independently per section, pointing at the production symbol.
+- An issue the branch did not cause still goes under `Issues`, with `[Not from this branch]` at the start of its header. Before listing it, confirm it exists on the base branch and search the issue tracker. Add a `Ticket:` line (the link, or "none found") and a `Checked by:` line (ran it, or read the code only). Do not fix it, open a ticket or post it unless asked.
+- When asked to check the PR's comments, add a `PR Comments` section after the issues. List only comments that were not applied, or were applied differently: what was asked, what was done, and what behaves differently.
+- Output only the review sections. Do not report the PR's state (review status, CI, base branch, description).
 - Don’t ask for a test just because a function was added. Explain what could go wrong that the test would catch.
 
 ## A finished review entry
@@ -20,7 +24,7 @@ The following is an illustrative review of a scheduler whose documented rule req
 
    File: `NotificationScheduler.swift`, property `shouldSchedule`, line 132.
 
-   Using `||` allows scheduling whenever either condition is true. A user with notification permission still gets notifications after the feature is disabled. Require both conditions.
+   The scheduler decides whether to send a reminder notification. It should send one only when the user allowed notifications and the reminders feature is turned on. The code uses `||`, so one of the two is enough. A user who turned the feature off still gets reminders, as long as notifications are allowed.
 
    Current:
    ```swift
@@ -33,6 +37,30 @@ The following is an illustrative review of a scheduler whose documented rule req
    ```swift
    var shouldSchedule: Bool {
        isAuthorized && isEnabled
+   }
+   ```
+
+2. [Not from this branch] NotificationScheduler.cancelAll():88: Cancelling reminders also removes notifications from other features
+
+   File: `NotificationScheduler.swift`, function `cancelAll()`, line 88.
+
+   Ticket: none found
+
+   Checked by: read the code only
+
+   Turning reminders off calls this function to remove the reminders that are still waiting. It removes every waiting notification in the app, so the user also loses notifications from other features. The base branch has the same code.
+
+   Current:
+   ```swift
+   func cancelAll() {
+       center.removeAllPendingNotificationRequests()
+   }
+   ```
+
+   Suggested:
+   ```swift
+   func cancelAll() {
+       center.removePendingNotificationRequests(withIdentifiers: reminderIdentifiers)
    }
    ```
 
