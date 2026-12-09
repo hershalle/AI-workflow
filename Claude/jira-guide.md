@@ -1,5 +1,9 @@
 # Jira Guide
 
+## Sprint
+
+- Add every new ticket to the current sprint by default. Leave it in the backlog, or put it in another sprint, only when the user says so.
+
 ## Screenshots
 
 - Every ticket about UI includes a screenshot. UI means anything that changes what the user sees: layout, copy, colors, icons, animation, or a new screen.
