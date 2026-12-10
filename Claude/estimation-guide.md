@@ -13,6 +13,7 @@ Give the lean, realistic number first. The user should not have to remove paddin
 - Assume development is done with AI unless the user says otherwise. Price the change as one piece at that pace: the AI writes the code and tests, the user reads the diff, and there is one round of corrections. Do not split the change into rows and round each row up.
 - Every part of the number needs a reason found in the code. Do not add work or a risk buffer without evidence for it.
 - Verification before the PR means the developer running the change. Ask the user whether minimal verification is enough, because QA runs the same scenarios again. Show the number for both options.
+- For purchase work this is already decided: the purchase scenarios go to QA. That covers cancelled and failed purchases, a purchase interrupted before it is granted, Ask to Buy, refunds, reinstall and a second device. The developer keeps one successful purchase with the local StoreKit file and the automated tests. Price purchase work at minimal verification and say which scenarios QA takes.
 
 ## Open questions
 
