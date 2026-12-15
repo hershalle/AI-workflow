@@ -11,6 +11,7 @@ Give the lean, realistic number first. The user should not have to remove paddin
 - An estimate covers task writing, developer design, development, PR, QA test writing and QA. Leave out App Review, release and time spent waiting on other people unless the user asks for them.
 - QA usually runs alongside the PR. Confirm that with the user for each estimate instead of assuming it.
 - Work that has its own ticket is a prerequisite. Name it and leave it out of the number.
+- Assume App Store Connect is already set up, for example the products and offers a paywall sells. Leave its setup out of the number.
 - A task that already has a PR open in GitHub counts as done. Assume it is merged to main before the feature starts and leave it out of the number. List those PRs in the estimate so the reader remembers the assumption.
 
 ## Pricing
