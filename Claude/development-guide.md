@@ -26,6 +26,13 @@ Name the method after what happened, rather than the work you expect the receive
 
 Forward only events that belong to the receiver's responsibility. The receiver decides how to respond to the named event; the sender does not need to know what work that involves.
 
+## Product Stories
+
+- A story states requirements: what the user sees and what must hold. Implementation details do not belong in it.
+- Stories sometimes arrive with implementation details anyway, such as storage, APIs or eligibility rules, and these are often AI-written and wrong. Take the product intent from the story and decide the mechanics on engineering grounds.
+- When a detail in a story conflicts with how the system works, say so and propose the right approach instead of implementing it.
+- When a requirement is missing from a story, ask for it to be added as a requirement only, without saying how to build it.
+
 ## Naming & Code Style
 
 - Use clear, descriptive names, as short as possible without abbreviations.
