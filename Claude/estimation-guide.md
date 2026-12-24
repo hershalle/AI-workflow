@@ -37,5 +37,6 @@ Add these on top of the development number:
 
 ## Open questions
 
-- Raise questions and cases the user may not have thought about. The user wants these alerts.
+- Raise questions and cases the user may not have thought about, but only the ones whose answer can change the number. The user wants these alerts.
+- Leave out a question or a difference that costs about the same either way. Do not list it in a separate section either.
 - List them apart from the number, with no time attached. Add time for one only after the user answers it.
