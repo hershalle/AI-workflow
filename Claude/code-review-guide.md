@@ -12,7 +12,8 @@
   - `Missing Tests` for behavior that is not covered.
   - `Missing Localization` for user-facing text that bypasses the project localization mechanism. Use the platform guide to distinguish localized literals from unlocalized strings.
 - Follow-up sections are suggestions, not blockers. Mark each one `(optional)` in its header, and omit a section entirely when it would be empty.
-- Entries in every section use the same header format, numbered independently per section, pointing at the production symbol.
+- Entries in every section use the same header format, pointing at the production symbol.
+- Number entries continuously across the whole review and never restart in a new section: when `Issues` ends at 2, the next section starts at 3. A number then names exactly one entry.
 - An issue the branch did not cause still goes under `Issues`, or under `Debug and Preview Issues` when only those views show it, with `[Not from this branch]` at the start of its header. Before listing it, confirm it exists on the base branch and search the issue tracker. Add a `Ticket:` line (the link, or "none found") and a `Checked by:` line (ran it, or read the code only). Do not fix it, open a ticket or post it unless asked.
 - When asked to check the PR's comments, add a `PR Comments` section after the issues. List only comments that were not applied, or were applied differently: what was asked, what was done, and what behaves differently.
 - Output only the review sections. Do not report the PR's state (review status, CI, base branch, description).
