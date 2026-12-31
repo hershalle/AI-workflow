@@ -7,12 +7,13 @@
 - For each issue, include the file name, the enclosing function or property name, and the line number(s).
 - Format the issue header as a numbered list with the enclosing type and symbol, followed by the line number, then the issue description. Do not include the file path or a markdown link.
 - Explain each issue before the code blocks.
-- Split the review into `What the PR solves` when the reader does not know the code, a required `Issues` section for defects in the code, plus optional follow-up sections. Never list a follow-up finding as a code issue:
+- Split the review into `What the PR solves` when the reader does not know the code, a required `Issues` section for defects that can reach an app user, plus optional follow-up sections. Never list a follow-up finding as a code issue:
+  - `Debug and Preview Issues` for defects whose effect is limited to previews, mock data, test views and debug views. Sort by who sees the effect, not by which file holds the code: a fault in production code that only a debug view shows goes here, with one sentence on why app users are not affected. Write each entry like an `Issues` entry, with the explanation and both code blocks. The header points at the symbol the issue is in, which may be a preview or debug type.
   - `Missing Tests` for behavior that is not covered.
   - `Missing Localization` for user-facing text that bypasses the project localization mechanism. Use the platform guide to distinguish localized literals from unlocalized strings.
 - Follow-up sections are suggestions, not blockers. Mark each one `(optional)` in its header, and omit a section entirely when it would be empty.
 - Entries in every section use the same header format, numbered independently per section, pointing at the production symbol.
-- An issue the branch did not cause still goes under `Issues`, with `[Not from this branch]` at the start of its header. Before listing it, confirm it exists on the base branch and search the issue tracker. Add a `Ticket:` line (the link, or "none found") and a `Checked by:` line (ran it, or read the code only). Do not fix it, open a ticket or post it unless asked.
+- An issue the branch did not cause still goes under `Issues`, or under `Debug and Preview Issues` when only those views show it, with `[Not from this branch]` at the start of its header. Before listing it, confirm it exists on the base branch and search the issue tracker. Add a `Ticket:` line (the link, or "none found") and a `Checked by:` line (ran it, or read the code only). Do not fix it, open a ticket or post it unless asked.
 - When asked to check the PR's comments, add a `PR Comments` section after the issues. List only comments that were not applied, or were applied differently: what was asked, what was done, and what behaves differently.
 - Output only the review sections. Do not report the PR's state (review status, CI, base branch, description).
 - Don’t ask for a test just because a function was added. Explain what could go wrong that the test would catch.
@@ -67,4 +68,4 @@ The following is an illustrative review of a scheduler whose documented rule req
    }
    ```
 
-If the implementation were already correct but lacked a test for disabling the feature, that would belong under `Missing Tests (optional)` instead.
+If the implementation were already correct but lacked a test for disabling the feature, that would belong under `Missing Tests (optional)` instead. If the wrong condition sat in a preview's mock setup, where no app user can reach it, that would belong under `Debug and Preview Issues (optional)`.
